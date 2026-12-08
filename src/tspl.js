@@ -103,14 +103,14 @@ function generateTsplBarcodes(items, format, options) {
         offset = Math.floor((maxColWidth - approxWidth) / 2);
       }
       var barcodeX = startX + offset;
-      halfCmds.push('BARCODE ' + barcodeX + ',32,"128",42,0,0,1,1,"' + cleanBarcode + '"');
+      halfCmds.push('BARCODE ' + barcodeX + ',32,"128",36,0,0,1,1,"' + cleanBarcode + '"');
     }
 
-    // Bottom info: barcode on left, price on right
-    halfCmds.push('TEXT ' + startX + ',82,"1",0,1,1,"' + cleanBarcode + '"');
-    var priceWidth = priceStr.length * 8;
-    var priceX = Math.max(startX + 90, (startX + maxColWidth) - priceWidth);
-    halfCmds.push('TEXT ' + priceX + ',82,"1",0,1,1,"' + priceStr + '"');
+    // Bottom info: barcode ID on its own line, larger price below it
+    halfCmds.push('TEXT ' + startX + ',72,"1",0,1,1,"' + cleanBarcode + '"');
+    var priceWidth = priceStr.length * 12;
+    var priceX = Math.max(startX, (startX + maxColWidth) - priceWidth);
+    halfCmds.push('TEXT ' + priceX + ',88,"2",0,1,1,"' + priceStr + '"');
 
     return halfCmds;
   }
