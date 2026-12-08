@@ -80,7 +80,7 @@ function generateTsplBarcodes(items, format, options) {
     if (!item) return [];
     maxColWidth = maxColWidth || 220;
     var halfCmds = [];
-    var rawName = (item.nama_barang || '-').toUpperCase();
+    var rawName = String(item.nama_barang !== null && item.nama_barang !== undefined && item.nama_barang !== '' ? item.nama_barang : '-').toUpperCase();
     var cleanName = sanitizeText(rawName);
     var cleanBarcode = sanitizeText(item.barcode_id || '');
     var priceStr = sanitizeText(formatRupiah(item.harga_jual));

@@ -115,7 +115,8 @@ test('TSPL Formatter - generates valid TSPL commands for double and single forma
 
   const items = [
     { barcode_id: 'BRG-000001', nama_barang: 'Frame Rayban RB3025', harga_jual: 1500000, jumlah: 1 },
-    { barcode_id: 'BRG-000002', nama_barang: 'Lensa Essilor Crizal Anti Radiasi Sangat Panjang', harga_jual: 350000, jumlah: 2 }
+    { barcode_id: 'BRG-000002', nama_barang: 'Lensa Essilor Crizal Anti Radiasi Sangat Panjang', harga_jual: 350000, jumlah: 2 },
+    { barcode_id: 'BRG-000022', nama_barang: 62, harga_jual: 580000, jumlah: 1 }
   ];
 
   // Double format
@@ -127,9 +128,9 @@ test('TSPL Formatter - generates valid TSPL commands for double and single forma
   assert.ok(tsplDouble.includes('BARCODE 67,32,"128",36,0,0,1,1,"BRG-000001"'));
   assert.ok(tsplDouble.includes('BARCODE 359,32,"128",36,0,0,1,1,"BRG-000001"'));
   assert.ok(tsplDouble.includes(',88,"2",0,1,1,"- Rp 1.500.000"'));
-  // Quantity 1 + 2 = 3 labels (each has PRINT 1,1)
+  // Quantity 1 + 2 + 1 = 4 labels (each has PRINT 1,1)
   const printOccurrences = (tsplDouble.match(/PRINT 1,1/g) || []).length;
-  assert.strictEqual(printOccurrences, 3);
+  assert.strictEqual(printOccurrences, 4);
 
   // Single format
   const tsplSingle = generateTsplBarcodes(items, 'single');
